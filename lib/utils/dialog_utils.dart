@@ -35,7 +35,7 @@ Future<int> openDialog(
   required Widget Function(
     BuildContext,
     void Function(void Function()),
-    void Function(bool x),
+    void Function(bool x, [String? newLabel]),
   )
   child,
   double? width,
@@ -46,7 +46,13 @@ Future<int> openDialog(
   bool? mainActionEnabled = true,
 }) async {
   bool mainActionIsEnabled = mainActionEnabled!;
-  void toggleMainAction(bool enabled) => mainActionIsEnabled = enabled;
+  String mainActionLabel = mainAction == null ? '' : mainAction.title;
+  void toggleMainAction(bool enabled, [String? newLabel]) {
+    mainActionIsEnabled = enabled;
+    if (newLabel != null) {
+      mainActionLabel = newLabel;
+    }
+  }
 
   int? result = await showDialog(
     context: context,
@@ -106,7 +112,7 @@ Future<int> openDialog(
                       ? Theme.of(context).colorScheme.error
                       : Theme.of(context).colorScheme.onPrimary,
                 ),
-                label: Text(mainAction.title),
+                label: Text(mainActionLabel),
                 icon: mainAction.icon == null ? null : Icon(mainAction.icon),
               ),
           ],
