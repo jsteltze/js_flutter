@@ -57,7 +57,6 @@ Future<int> openDialog(
   int? result = await showDialog(
     context: context,
     builder: (BuildContext context) {
-      ScrollController controller = ScrollController();
       return StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           insetPadding: EdgeInsets.all(20),
@@ -72,12 +71,8 @@ Future<int> openDialog(
               : null,
           content: SizedBox(
             width: width,
-            child: ListViewScrollIndicator(
-              controller: controller,
-              child: SingleChildScrollView(
-                controller: controller,
-                child: child(context, setDialogState, toggleMainAction),
-              ),
+            child: SingleChildScrollView(
+              child: child(context, setDialogState, toggleMainAction),
             ),
           ),
           actions: <Widget>[
