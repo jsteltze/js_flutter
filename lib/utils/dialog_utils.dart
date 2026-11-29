@@ -1,3 +1,4 @@
+import 'package:js_flutter/components/list_view_scroll_indicator.dart';
 import 'package:js_flutter/utils/datetimex.dart';
 import 'package:js_flutter/utils/snackbar_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,6 +51,7 @@ Future<int> openDialog(
   int? result = await showDialog(
     context: context,
     builder: (BuildContext context) {
+      ScrollController controller = ScrollController();
       return StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           insetPadding: EdgeInsets.all(20),
@@ -64,8 +66,12 @@ Future<int> openDialog(
               : null,
           content: SizedBox(
             width: width,
-            child: SingleChildScrollView(
-              child: child(context, setDialogState, toggleMainAction),
+            child: ListViewScrollIndicator(
+              controller: controller,
+              child: SingleChildScrollView(
+                controller: controller,
+                child: child(context, setDialogState, toggleMainAction),
+              ),
             ),
           ),
           actions: <Widget>[
