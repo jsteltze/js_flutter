@@ -191,8 +191,10 @@ class MyListState<T> extends State<MyList<T>> {
     ),
   );
 
-  Widget child(T item, Animation<double> anim) => SizeTransition(
-    key: ValueKey((item as dynamic).id.toString()),
+  Key getKey(T item) => Key((item as dynamic).id.toString());
+
+  Widget child(T item, Animation<double> anim, [Key? key]) => SizeTransition(
+    key: key,
     sizeFactor: anim,
     child: widget.itemBuilder.call(item),
   );
@@ -228,13 +230,15 @@ class MyListState<T> extends State<MyList<T>> {
               itemBuilder: (ctx, index, anim) =>
                   widget.onDismissedPrimary == null &&
                       widget.onDismissedSecondary == null
-                  ? child(_currentlyListed[index], anim)
+                  ? child(
+                      _currentlyListed[index],
+                      anim,
+                      getKey(_currentlyListed[index]),
+                    )
                   : Dismissible(
                       // Each Dismissible must contain a Key. Keys allow Flutter to
                       // uniquely identify widgets.
-                      key: Key(
-                        (_currentlyListed[index] as dynamic).id.toString(),
-                      ),
+                      key: getKey(_currentlyListed[index]),
                       // Provide a function that tells the app
                       // what to do after an item has been swiped away.
                       onDismissed: (direction) => direction == .startToEnd
