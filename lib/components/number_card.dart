@@ -71,76 +71,82 @@ class _NumberCardState extends State<NumberCard>
     }
 
     return Expanded(
-      child: GestureDetector(
-        onTap: widget.onSelect,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(10),
-            border: .all(
-              color: widget.isSelected
-                  ? Theme.of(context).colorScheme.primary
-                  : Theme.of(context).colorScheme.outlineVariant,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: .circular(10),
+        //shape: RoundedRectangleBorder(borderRadius: .all(Radius.circular(10))),
+        child: InkWell(
+          onTap: widget.onSelect,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: bgColor,
+              borderRadius: BorderRadius.circular(10),
+              border: .all(
+                color: widget.isSelected
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.outlineVariant,
+              ),
             ),
-          ),
-          child: AnimatedSwitcher(
-            duration: animationDuration,
-            transitionBuilder: (child, animation) {
-              return FadeTransition(
-                opacity: animation,
-                child: SizeTransition(
-                  sizeFactor: animation,
-                  alignment: .topLeft,
-                  child: child,
-                ),
-              );
-            },
-            child: widget.isExpanded
-                ? Column(
-                    key: ValueKey<int>(1),
-                    spacing: 5,
-                    mainAxisAlignment: .start,
-                    crossAxisAlignment: .start,
-                    mainAxisSize: .max,
-                    children: [
-                      Opacity(
-                        opacity: widget.isSelected ? 1.0 : 0.75,
-                        child: widget.icon,
-                      ),
-                      Text(
-                        widget.label,
-                        style: Theme.of(context).textTheme.bodySmall!
-                            .copyWith(color: fontColor),
-                      ),
-                      Spacer(),
-                      Text(
-                        widget.content,
-                        style: Theme.of(context).textTheme.headlineLarge!
-                            .copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: fontColor,
-                            ),
-                      ),
-                    ],
-                  )
-                : Row(
-                    key: ValueKey<int>(0),
-                    spacing: 5,
-                    children: [
-                      Opacity(
-                        opacity: widget.isSelected ? 1.0 : 0.75,
-                        child: widget.icon,
-                      ),
-                      Text(
-                        widget.content,
-                        style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: fontColor,
-                        ),
-                      ),
-                    ],
+            child: AnimatedSwitcher(
+              duration: animationDuration,
+              transitionBuilder: (child, animation) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: SizeTransition(
+                    sizeFactor: animation,
+                    alignment: .topLeft,
+                    child: child,
                   ),
+                );
+              },
+              child: widget.isExpanded
+                  ? Column(
+                      key: ValueKey<int>(1),
+                      spacing: 5,
+                      mainAxisAlignment: .start,
+                      crossAxisAlignment: .start,
+                      mainAxisSize: .max,
+                      children: [
+                        Opacity(
+                          opacity: widget.isSelected ? 1.0 : 0.75,
+                          child: widget.icon,
+                        ),
+                        Text(
+                          widget.label,
+                          style: Theme.of(context).textTheme.bodySmall!
+                              .copyWith(color: fontColor),
+                        ),
+                        Spacer(),
+                        Text(
+                          widget.content,
+                          style: Theme.of(context).textTheme.headlineLarge!
+                              .copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: fontColor,
+                              ),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      key: ValueKey<int>(0),
+                      spacing: 5,
+                      children: [
+                        Opacity(
+                          opacity: widget.isSelected ? 1.0 : 0.75,
+                          child: widget.icon,
+                        ),
+                        Text(
+                          widget.content,
+                          style: Theme.of(context).textTheme.labelLarge!
+                              .copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: fontColor,
+                              ),
+                        ),
+                      ],
+                    ),
+            ),
           ),
         ),
       ),
