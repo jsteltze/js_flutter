@@ -7,6 +7,7 @@ class ViewHeader extends StatelessWidget {
   final List<Widget>? extensionWidgets;
   final List<Widget>? otherWidgets;
   final EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry? childrenPadding;
   final void Function(bool value)? onExpansionChanged;
 
   const ViewHeader({
@@ -14,6 +15,7 @@ class ViewHeader extends StatelessWidget {
     this.headerWidgets,
     this.headerIcon,
     this.padding,
+    this.childrenPadding,
     this.extensionWidgets,
     this.otherWidgets,
     this.onExpansionChanged,
@@ -42,6 +44,7 @@ class ViewHeader extends StatelessWidget {
       ),
       onExpansionChanged: onExpansionChanged,
       shape: const Border(),
+      childrenPadding: childrenPadding,
       children: extensionWidgets == null
           ? []
           : [Divider(), ...?extensionWidgets],
