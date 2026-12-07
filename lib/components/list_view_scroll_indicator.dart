@@ -105,15 +105,33 @@ class _ListViewScrollIndicatorState extends State<ListViewScrollIndicator> {
               : Column(
                   mainAxisAlignment: .spaceBetween,
                   children: [
-                    Icon(
-                      _stopStart > 0 ? Icons.keyboard_arrow_up : null,
-                      color: Theme.of(context).colorScheme.outline
-                          .withAlpha(100),
+                    GestureDetector(
+                      child: Icon(
+                        _stopStart > 0 ? Icons.keyboard_arrow_up : null,
+                        color: Theme.of(context).colorScheme.outline
+                            .withAlpha(100),
+                      ),
+                      onTap: () {
+                        widget.controller?.animateTo(
+                          0,
+                          duration: Duration(seconds: 1),
+                          curve: Curves.fastOutSlowIn,
+                        );
+                      },
                     ),
-                    Icon(
-                      _showNextIcon ? Icons.keyboard_arrow_down : null,
-                      color: Theme.of(context).colorScheme.outline
-                          .withAlpha(100),
+                    GestureDetector(
+                      child: Icon(
+                        _showNextIcon ? Icons.keyboard_arrow_down : null,
+                        color: Theme.of(context).colorScheme.outline
+                            .withAlpha(100),
+                      ),
+                      onTap: () {
+                        widget.controller?.animateTo(
+                          widget.controller!.position.maxScrollExtent,
+                          duration: Duration(seconds: 1),
+                          curve: Curves.fastOutSlowIn,
+                        );
+                      },
                     ),
                   ],
                 ),
