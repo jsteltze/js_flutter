@@ -90,7 +90,7 @@ Future<int> openDialog(
                       : Theme.of(context).colorScheme.primary,
                 ),
                 label: Text(a.title),
-                icon: Icon(a.icon),
+                icon: a.icon == null ? null : Icon(a.icon),
               ),
             ),
             if (mainAction != null)
