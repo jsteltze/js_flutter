@@ -38,8 +38,12 @@ List<PopupMenuItem<String>> createPopupMenuItems(
       .toList();
 }
 
-PopupMenuButton<String> createPopupMenu(List<DialogAction> items) {
+PopupMenuButton<String> createPopupMenu(
+  List<DialogAction> items, {
+  Widget? baseButton,
+}) {
   return PopupMenuButton<String>(
+    child: baseButton,
     onSelected: (value) {
       for (var item in items) {
         if (item.title == value) {
