@@ -9,6 +9,7 @@ class MyBadge extends StatelessWidget {
   final BadgeVariant variant;
   final Color? background;
   final int maxLines;
+  final bool equalHeight;
 
   const MyBadge(
     this.text, {
@@ -16,13 +17,14 @@ class MyBadge extends StatelessWidget {
     this.icon,
     this.background,
     this.maxLines = 1,
+    this.equalHeight = true,
     BadgeVariant? variant,
     super.key,
   }) : variant = variant ?? .secondary;
 
   @override
   Widget build(BuildContext context) {
-    widget(TextStyle st) => icon == null || icon!.icon == null
+    widget(TextStyle st) => equalHeight && (icon == null || icon!.icon == null)
         ? Stack(
             alignment: .center,
             children: [
