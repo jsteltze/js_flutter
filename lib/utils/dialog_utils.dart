@@ -1,4 +1,3 @@
-import 'package:js_flutter/components/list_view_scroll_indicator.dart';
 import 'package:js_flutter/utils/datetimex.dart';
 import 'package:js_flutter/utils/snackbar_utils.dart';
 import 'package:material_ui/material_ui.dart';

@@ -1,6 +1,6 @@
 name: js_flutter
 description: "common flutter components/functions which can be used in multiple projects"
-version: 0.0.11
+version: 0.0.12
 homepage: https://github.com/jsteltze/js_flutter
 
 environment:
@@ -20,6 +20,7 @@ dependencies:
   path_provider: ^2.1.1
   permission_handler: ^13.1.1
   shared_preferences: ^2.5.6
+  smooth_page_indicator: ^3.0.0
   url_launcher: ^6.3.2
 
 dev_dependencies:
