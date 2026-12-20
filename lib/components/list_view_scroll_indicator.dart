@@ -55,7 +55,7 @@ class _ListViewScrollIndicatorState extends State<ListViewScrollIndicator> {
           _stopEnd = _stopEnd.clamp(0.0, 1.0);
           _showNextIcon = _stopEnd == 1;
         });
-        return true;
+        return false;
       },
       child: Stack(
         alignment: .center,
