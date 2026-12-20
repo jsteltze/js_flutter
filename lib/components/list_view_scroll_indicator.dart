@@ -18,10 +18,10 @@ class ListViewScrollIndicator extends StatefulWidget {
 
   @override
   State<ListViewScrollIndicator> createState() =>
-      _ListViewScrollIndicatorState();
+      ListViewScrollIndicatorState();
 }
 
-class _ListViewScrollIndicatorState extends State<ListViewScrollIndicator> {
+class ListViewScrollIndicatorState extends State<ListViewScrollIndicator> {
   double _stopStart = 0;
   double _stopEnd = 1;
   bool _showNextIcon = false;
@@ -30,12 +30,16 @@ class _ListViewScrollIndicatorState extends State<ListViewScrollIndicator> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      double? maxScroll2 = widget.controller?.position.maxScrollExtent;
-      if (maxScroll2 != null && maxScroll2 > 0 && !_showNextIcon) {
-        setState(() {
-          _showNextIcon = true;
-        });
-      }
+      onUpdate();
+    });
+  }
+
+  void onUpdate() {
+    double? maxScroll2 = widget.controller?.position.maxScrollExtent;
+    setState(() {
+      _showNextIcon = maxScroll2 != null && maxScroll2 > 0 && !_showNextIcon;
+      _stopStart = 0;
+      _stopEnd = 0;
     });
   }
 
