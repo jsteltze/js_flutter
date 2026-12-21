@@ -185,7 +185,6 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
                 maxVisibleDots: 7,
                 //dotColor: Theme.of(context).colorScheme.surfaceContainer,
                 activeDotColor: Theme.of(context).colorScheme.primary,
-                fixedCenter: true,
               ),
             ),
           ],
