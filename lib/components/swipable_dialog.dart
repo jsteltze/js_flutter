@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:js_flutter/components/list_view_scroll_indicator.dart';
@@ -33,10 +32,6 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
   late List<ScrollController> _scrollControllers;
   late List<GlobalKey<ListViewScrollIndicatorState>> _scrollStates;
 
-  // Steuert, ob die Scrollbar gerade kurz eingeblendet wird
-  bool _flashScrollbar = true;
-  Timer? _flashTimer;
-
   @override
   void initState() {
     super.initState();
@@ -56,28 +51,10 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
       viewportFraction: 1.1,
       initialPage: widget.initialPage,
     );
-    // Beim Start die Scrollbar kurz aufblitzen lassen
-    _triggerScrollbarFlash();
-  }
-
-  // Blendet die Scrollbar für 1,5 Sekunden ein
-  void _triggerScrollbarFlash() {
-    _flashTimer?.cancel();
-    setState(() {
-      _flashScrollbar = true;
-    });
-    _flashTimer = Timer(const Duration(milliseconds: 1500), () {
-      if (mounted) {
-        setState(() {
-          _flashScrollbar = false;
-        });
-      }
-    });
   }
 
   @override
   void dispose() {
-    _flashTimer?.cancel();
     _pageController.dispose();
     for (final controller in _scrollControllers) {
       controller.dispose();
@@ -118,8 +95,6 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
                     setState(() {
                       _currentPage = index;
                     });
-                    // Auch beim Seitenwechsel kurz aufblitzen lassen
-                    _triggerScrollbarFlash();
                   },
                   itemBuilder: (context, index) {
                     final scrollController = _scrollControllers[index];
@@ -142,25 +117,17 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
                             child: ListViewScrollIndicator(
                               key: _scrollStates[index],
                               controller: scrollController,
-                              child: Scrollbar(
+                              child: SingleChildScrollView(
                                 controller: scrollController,
-                                // Zeigt den Balken beim Start/Seitenwechsel kurz an,
-                                // danach nur noch beim aktiven Scrollen
-                                thumbVisibility: _flashScrollbar,
-                                radius: const Radius.circular(4),
-                                thickness: 4,
-                                child: SingleChildScrollView(
-                                  controller: scrollController,
-                                  child: _SizeReportingWidget(
-                                    onSizeChange: (size) {
-                                      if (_bodyHeights[index] != size.height) {
-                                        setState(() {
-                                          _bodyHeights[index] = size.height;
-                                        });
-                                      }
-                                    },
-                                    child: widget.itemBuilder(context, index),
-                                  ),
+                                child: _SizeReportingWidget(
+                                  onSizeChange: (size) {
+                                    if (_bodyHeights[index] != size.height) {
+                                      setState(() {
+                                        _bodyHeights[index] = size.height;
+                                      });
+                                    }
+                                  },
+                                  child: widget.itemBuilder(context, index),
                                 ),
                               ),
                             ),
