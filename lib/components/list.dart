@@ -67,6 +67,8 @@ class MyList<T> extends StatefulWidget {
 
 class MyListState<T> extends State<MyList<T>> {
   final GlobalKey<AnimatedListState> listKey = GlobalKey<AnimatedListState>();
+  final GlobalKey<ListViewScrollIndicatorState> scrollViewKey =
+      GlobalKey<ListViewScrollIndicatorState>();
 
   List<T> _currentlyListed = [];
   bool _showNoDataView = false;
@@ -92,6 +94,8 @@ class MyListState<T> extends State<MyList<T>> {
       setState(() {
         _currentlyListed = filtered.toList();
       });
+
+      scrollViewKey.currentState?.onUpdate();
 
       if (_currentlyListed.isEmpty) {
         Future.delayed(Duration(milliseconds: 300), () {
@@ -120,6 +124,7 @@ class MyListState<T> extends State<MyList<T>> {
     final int i = index ?? 0;
     listKey.currentState?.insertItem(i);
     _currentlyListed.insert(i, x);
+    scrollViewKey.currentState?.onUpdate();
   }
 
   void edit(T x) {
@@ -165,6 +170,8 @@ class MyListState<T> extends State<MyList<T>> {
         }
       });
     }
+
+    scrollViewKey.currentState?.onUpdate();
   }
 
   Widget dismissBackgroundCard(BuildContext ctx, DialogAction action) => MyCard(
@@ -218,6 +225,7 @@ class MyListState<T> extends State<MyList<T>> {
     return _currentlyListed.isEmpty && _showNoDataView
         ? widget.noDataTile
         : ListViewScrollIndicator(
+            key: scrollViewKey,
             controller: controller,
             scrollDirection: widget.orientation,
             child: AnimatedList.separated(
