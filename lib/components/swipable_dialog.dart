@@ -65,7 +65,7 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
   @override
   Widget build(BuildContext context) {
     // Maximalhöhe festlegen (z.B. 50 % der Bildschirmhöhe)
-    final double maxContentHeight = MediaQuery.of(context).size.height * 0.75;
+    final double maxContentHeight = MediaQuery.of(context).size.height * 0.60;
     // Die tatsächliche Höhe ist entweder die gemessene Höhe oder das Maximum
     final double totalPageHeight =
         _headerHeights[_currentPage] + _bodyHeights[_currentPage];
