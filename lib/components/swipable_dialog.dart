@@ -9,6 +9,7 @@ class SwipeableDialog extends StatefulWidget {
   final Widget Function(BuildContext, int) itemBuilder;
   final int pageCount;
   final int initialPage;
+  final double? width;
 
   const SwipeableDialog({
     super.key,
@@ -16,6 +17,7 @@ class SwipeableDialog extends StatefulWidget {
     required this.itemBuilder,
     required this.pageCount,
     this.initialPage = 0,
+    this.width,
   });
 
   @override
@@ -48,7 +50,7 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
     );
     _currentPage = widget.initialPage;
     _pageController = PageController(
-      viewportFraction: 1.1,
+      viewportFraction: 1.05,
       initialPage: widget.initialPage,
     );
   }
@@ -140,7 +142,7 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
               ),
             ),
 
-            const SizedBox(height: 20),
+            SizedBox(height: 20, width: widget.width),
 
             // 2. Punkte-Indikator
             AnimatedSmoothIndicator(
