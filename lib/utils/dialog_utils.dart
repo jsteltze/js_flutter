@@ -1,3 +1,4 @@
+import 'package:js_flutter/components/list_view_scroll_indicator.dart';
 import 'package:js_flutter/utils/datetimex.dart';
 import 'package:js_flutter/utils/snackbar_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +45,7 @@ Future<int> openDialog(
   String? closeButtonTitle = 'Cancel',
   bool? mainActionEnabled = true,
 }) async {
+  ScrollController scrollController = ScrollController();
   bool mainActionIsEnabled = mainActionEnabled!;
   String mainActionLabel = mainAction == null ? '' : mainAction.title;
   void toggleMainAction(bool enabled, [String? newLabel]) {
@@ -70,8 +72,12 @@ Future<int> openDialog(
               : null,
           content: SizedBox(
             width: width,
-            child: SingleChildScrollView(
-              child: child(context, setDialogState, toggleMainAction),
+            child: ListViewScrollIndicator(
+              controller: scrollController,
+              child: SingleChildScrollView(
+                controller: scrollController,
+                child: child(context, setDialogState, toggleMainAction),
+              ),
             ),
           ),
           actions: <Widget>[

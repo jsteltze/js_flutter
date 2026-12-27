@@ -43,7 +43,6 @@ PopupMenuButton<String> createPopupMenu(
   Widget? baseButton,
 }) {
   return PopupMenuButton<String>(
-    child: baseButton,
     onSelected: (value) {
       for (var item in items) {
         if (item.title == value) {
@@ -56,5 +55,6 @@ PopupMenuButton<String> createPopupMenu(
       return createPopupMenuItems(context, items);
     },
     tooltip: 'More options',
+    child: baseButton,
   );
 }
