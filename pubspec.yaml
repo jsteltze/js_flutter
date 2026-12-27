@@ -1,6 +1,6 @@
 name: js_flutter
 description: "common flutter components/functions which can be used in multiple projects"
-version: 0.0.13
+version: 0.0.14
 homepage: https://github.com/jsteltze/js_flutter
 
 environment:
@@ -11,7 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
 
-  file_saver: ^0.7.0
+  file_saver: ^0.9.1
   intl: ^0.20.2
   logger: ^2.6.2
   material_ui: ^1.14.0
