@@ -36,4 +36,36 @@ extension DateTimeX on DateTime {
       return '${DateFormat.yMMMd().format(earlier)} - ${DateFormat.yMMMd().format(later)}';
     }
   }
+
+  String prettyDuration(DateTime other, {bool short = false}) {
+    final diff = difference(other);
+    final totalMinutes = (diff.abs().inSeconds / 60).round();
+
+    if (totalMinutes >= Duration.minutesPerDay - 30) {
+      final days = (totalMinutes / Duration.minutesPerDay).round();
+      final label = short
+          ? 'd'
+          : days == 1
+          ? ' day'
+          : ' days';
+      return '$days$label';
+    }
+
+    if (totalMinutes >= Duration.minutesPerHour) {
+      final hours = (totalMinutes / Duration.minutesPerHour).round();
+      final label = short
+          ? 'h'
+          : hours == 1
+          ? ' hour'
+          : ' hours';
+      return '$hours$label';
+    }
+
+    final label = short
+        ? 'min'
+        : totalMinutes == 1
+        ? ' minute'
+        : ' minutes';
+    return '$totalMinutes$label';
+  }
 }
