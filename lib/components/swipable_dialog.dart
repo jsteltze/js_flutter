@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:js_flutter/components/list_view_scroll_indicator.dart';
+import 'package:js_flutter/components/size_reporting_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -67,7 +68,7 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
   @override
   Widget build(BuildContext context) {
     // Maximalhöhe festlegen (z.B. 50 % der Bildschirmhöhe)
-    final double maxContentHeight = MediaQuery.of(context).size.height * 0.60;
+    final double maxContentHeight = MediaQuery.of(context).size.height * 0.80;
     // Die tatsächliche Höhe ist entweder die gemessene Höhe oder das Maximum
     final double totalPageHeight =
         _headerHeights[_currentPage] + _bodyHeights[_currentPage];
@@ -105,7 +106,7 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
                       widthFactor: 1.0 / _pageController.viewportFraction,
                       child: Column(
                         children: [
-                          _SizeReportingWidget(
+                          SizeReportingWidget(
                             onSizeChange: (size) {
                               if (_headerHeights[index] != size.height) {
                                 setState(() {
@@ -121,7 +122,7 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
                               controller: scrollController,
                               child: SingleChildScrollView(
                                 controller: scrollController,
-                                child: _SizeReportingWidget(
+                                child: SizeReportingWidget(
                                   onSizeChange: (size) {
                                     if (_bodyHeights[index] != size.height) {
                                       setState(() {
@@ -160,33 +161,5 @@ class _SwipeableDialogState extends State<SwipeableDialog> {
         ),
       ),
     );
-  }
-}
-
-// Hilfs-Widget, das die tatsächliche Render-Größe seines Kindes meldet
-class _SizeReportingWidget extends StatefulWidget {
-  final Widget child;
-  final ValueChanged<Size> onSizeChange;
-
-  const _SizeReportingWidget({required this.child, required this.onSizeChange});
-
-  @override
-  State<_SizeReportingWidget> createState() => _SizeReportingWidgetState();
-}
-
-class _SizeReportingWidgetState extends State<_SizeReportingWidget> {
-  Size? _oldSize;
-
-  @override
-  Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final size = context.size;
-      if (size != null && _oldSize != size) {
-        _oldSize = size;
-        widget.onSizeChange(size);
-      }
-    });
-    return widget.child;
   }
 }
