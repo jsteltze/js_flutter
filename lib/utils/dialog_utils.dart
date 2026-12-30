@@ -1,4 +1,5 @@
 import 'package:js_flutter/components/list_view_scroll_indicator.dart';
+import 'package:js_flutter/components/size_reporting_widget.dart';
 import 'package:js_flutter/utils/datetimex.dart';
 import 'package:js_flutter/utils/snackbar_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,10 +45,14 @@ Future<int> openDialog(
   List<DialogAction>? secondaryActions,
   String? closeButtonTitle = 'Cancel',
   bool? mainActionEnabled = true,
+  bool wrapInScrollView = false,
 }) async {
   ScrollController scrollController = ScrollController();
+  GlobalKey<ListViewScrollIndicatorState> listKey =
+      GlobalKey<ListViewScrollIndicatorState>();
   bool mainActionIsEnabled = mainActionEnabled!;
   String mainActionLabel = mainAction == null ? '' : mainAction.title;
+  var height = 150.0;
   void toggleMainAction(bool enabled, [String? newLabel]) {
     mainActionIsEnabled = enabled;
     if (newLabel != null) {
@@ -70,14 +75,38 @@ Future<int> openDialog(
                   ),
                 )
               : null,
-          content: SizedBox(
-            width: width,
-            child: ListViewScrollIndicator(
-              controller: scrollController,
-              child: SingleChildScrollView(
-                controller: scrollController,
-                child: child(context, setDialogState, toggleMainAction),
-              ),
+          content: AnimatedSize(
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeInOut,
+            onEnd: listKey.currentState?.onUpdate,
+            child: SizedBox(
+              height: wrapInScrollView ? height : null,
+              width: width,
+              child: wrapInScrollView
+                  ? ListViewScrollIndicator(
+                      key: listKey,
+                      controller: scrollController,
+                      child: SingleChildScrollView(
+                        controller: scrollController,
+                        child: SizeReportingWidget(
+                          onSizeChange: (size) {
+                            if (height != size.height) {
+                              setDialogState(() {
+                                height = size.height;
+                              });
+                            }
+                          },
+                          child: child(
+                            context,
+                            setDialogState,
+                            toggleMainAction,
+                          ),
+                        ),
+                      ),
+                    )
+                  : SingleChildScrollView(
+                      child: child(context, setDialogState, toggleMainAction),
+                    ),
             ),
           ),
           actions: <Widget>[
