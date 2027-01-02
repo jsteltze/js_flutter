@@ -143,4 +143,16 @@ void main() {
       );
     });
   });
+
+  group('DateTime.dayDiff', () {
+    test('test dayDiff', () {
+      final now = DateTime(2027, 1, 2, 11, 18);
+
+      expect(DateTime(2027, 1, 2, 0, 1).toDayDiff(now: now), 'today'); // today
+      expect(DateTime(2027, 1, 1, 23, 59).toDayDiff(now: now), 'yesterday');
+      expect(DateTime(2026, 12, 30, 8, 0).toDayDiff(now: now), '3 days ago');
+      expect(DateTime(2027, 1, 3, 22, 0).toDayDiff(now: now), 'tomorrow');
+      expect(DateTime(2027, 1, 6, 9, 30).toDayDiff(now: now), 'in 4 days');
+    });
+  });
 }

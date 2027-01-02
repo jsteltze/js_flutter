@@ -10,18 +10,21 @@ extension DateTimeX on DateTime {
 
   String toHumanDate() => DateFormat.yMMMd().format(this);
 
-  String toDayDiff() {
-    final duration = DateTime.now().difference(this);
-    int diff = (duration.inMicroseconds / Duration.microsecondsPerDay).ceil();
-    if (diff == 0) {
-      return 'today';
-    } else if (diff == 1) {
-      return 'yesterday';
-    } else if (diff < 0) {
-      return 'in $diff days';
-    } else {
-      return '$diff days ago';
-    }
+  String toDayDiff({DateTime? now}) {
+    final current = now ?? DateTime.now();
+
+    final todayUtc = DateTime.utc(current.year, current.month, current.day);
+    final targetUtc = DateTime.utc(year, month, day);
+
+    final dayDiff = targetUtc.difference(todayUtc).inDays;
+
+    return switch (dayDiff) {
+      0 => 'today',
+      -1 => 'yesterday',
+      1 => 'tomorrow',
+      < -1 => '${dayDiff.abs()} days ago',
+      _ => 'in $dayDiff days',
+    };
   }
 
   String dateSpan(DateTime? other) {
